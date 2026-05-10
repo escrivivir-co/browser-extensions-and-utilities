@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filtro Menéame</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="options-page">
+    <main class="panel panel-wide">
+      <header class="hero">
+        <p class="eyebrow">Chrome y Opera</p>
+        <h1>Filtro para Menéame Queue</h1>
+        <p class="lede">
+          Esconde noticias por autor, fuente, palabras en el titulo o palabras en la descripcion.
+          Escribe una entrada por linea.
+        </p>
+      </header>
+
+      <section class="summary-card" aria-live="polite">
+        <div>
+          <strong id="summary-count">0 filtros activos</strong>
+          <p id="summary-text">No hay ningun filtro configurado todavia.</p>
+        </div>
+      </section>
+
+      <form id="settings-form" class="settings-form">
+        <label class="toggle-row" for="enabled">
+          <span>
+            <strong>Filtrado activado</strong>
+            <small>Si lo desactivas, la extension deja visibles todas las noticias.</small>
+          </span>
+          <input id="enabled" name="enabled" type="checkbox">
+        </label>
+
+        <div class="toggle-group">
+          <label class="toggle-row" for="filter-home">
+            <span>
+              <strong>Filtrar la portada</strong>
+              <small>Aplica los mismos filtros en https://www.meneame.net/.</small>
+            </span>
+            <input id="filter-home" name="filter-home" type="checkbox">
+          </label>
+
+          <label class="toggle-row" for="filter-search">
+            <span>
+              <strong>Filtrar la busqueda</strong>
+              <small>Aplica los mismos filtros en https://www.meneame.net/search?q=.</small>
+            </span>
+            <input id="filter-search" name="filter-search" type="checkbox">
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field" for="authors">
+            <span>Autores</span>
+            <textarea
+              id="authors"
+              name="authors"
+              rows="7"
+              placeholder="Ratoncolorao&#10;Mauro_Nacho"
+            ></textarea>
+          </label>
+
+          <label class="field" for="sources">
+            <span>Fuentes</span>
+            <textarea
+              id="sources"
+              name="sources"
+              rows="7"
+              placeholder="larazon.es&#10;eleconomista.es"
+            ></textarea>
+          </label>
+
+          <label class="field" for="title-terms">
+            <span>Palabras o frases en el titulo</span>
+            <textarea
+              id="title-terms"
+              name="title-terms"
+              rows="7"
+              placeholder="ayuso&#10;trump&#10;eurovision"
+            ></textarea>
+          </label>
+
+          <label class="field" for="description-terms">
+            <span>Palabras o frases en la descripcion</span>
+            <textarea
+              id="description-terms"
+              name="description-terms"
+              rows="7"
+              placeholder="organizacion criminal&#10;hantavirus"
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="button button-primary" type="submit">Guardar filtros</button>
+          <button class="button button-secondary" id="clear-filters" type="button">Vaciar listas</button>
+          <span class="status" id="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filtro Menéame</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="popup-page">
+    <main class="panel panel-compact">
+      <p class="eyebrow">Menéame Queue</p>
+      <h1>Filtro rapido</h1>
+
+      <label class="toggle-row" for="popup-enabled">
+        <span>
+          <strong>Activar filtrado</strong>
+          <small id="popup-state">Cargando estado...</small>
+        </span>
+        <input id="popup-enabled" type="checkbox">
+      </label>
+
+      <section class="summary-card compact" aria-live="polite">
+        <div>
+          <strong id="popup-count">0 filtros activos</strong>
+          <p>Los cambios se aplican sin recargar cuando la pestaña de Menéame ya esta abierta.</p>
+        </div>
+      </section>
+
+      <button class="button button-primary button-block" id="open-options" type="button">
+        Editar listas
+      </button>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

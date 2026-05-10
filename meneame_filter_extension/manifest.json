@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Filtro Menéame Queue",
+  "description": "Esconde noticias de Menéame Queue por autor, fuente, palabras en el titulo o palabras en la descripcion.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Filtro Menéame",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.meneame.net/",
+        "https://www.meneame.net/?*",
+        "https://www.meneame.net/queue*",
+        "https://www.meneame.net/search*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
